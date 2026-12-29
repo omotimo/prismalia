@@ -1,0 +1,35 @@
+PRISMALIA — SOURCE-AVAILABLE PORTFOLIO & DUAL LICENSE
+Copyright (c) 2026 omotimo. All Rights Reserved.
+
+This repository uses a two-tier license model designed to enable full technical
+portfolio review and open-source framework reuse while protecting the commercial
+intellectual property of the game "Prismalia".
+
+================================================================================
+1. PORTFOLIO EVALUATION & SOURCE-AVAILABLE GRANT (Repository-Wide)
+================================================================================
+Permission is hereby granted, free of charge, to any individual, recruiter,
+engineering reviewer, publisher, or educator to view, clone, compile, and run
+this repository locally solely for non-commercial evaluation, code review,
+technical assessment, and personal educational study.
+
+================================================================================
+2. OPEN-SOURCE CORE FRAMEWORK GRANT (MIT License — Core Module Only)
+================================================================================
+All pure-C# generic framework files located strictly under:
+  Assets/_Prismalia/Scripts/Core/
+are dual-licensed under the MIT License (see LICENSE-FRAMEWORK-MIT). You may
+freely use, copy, modify, and redistribute those generic Core framework files in
+commercial or non-commercial software under the terms of LICENSE-FRAMEWORK-MIT.
+
+================================================================================
+3. COMMERCIAL GAME IP & ASSET RESERVATION (All Rights Reserved)
+================================================================================
+Except for the MIT-licensed files explicitly scoped in Section 2 and third-party
+open-licensed assets documented in THIRD_PARTY_NOTICES.md:
+- All game-specific gameplay scripts, shaders, scenes, prefabs, world lore,
+  titles ("Prismalia"), visual designs, 3D models, textures, and audio remain
+  the exclusive proprietary intellectual property of the copyright holder.
+- Commercial redistribution, resale, public mirroring as a competing product,
+  rebranding, or extraction of proprietary game assets without prior written
+  permission from the copyright holder is strictly prohibited.

@@ -1,0 +1,43 @@
+name: Security, IP Compliance & Architecture Gate
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  security-and-hygiene:
+    name: Security, CWE-502, .meta & IP Provenance Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (pointers only for fast audit)
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Run Security, Secret, CWE-502 & Unity .meta Gate
+        run: |
+          chmod +x scripts/security/pre-commit-gate.sh
+          ./scripts/security/pre-commit-gate.sh --ci
+
+      - name: Verify Required Governance Documents Exist
+        run: |
+          for doc in LICENSE LICENSE-FRAMEWORK-MIT SECURITY.md ASSET_PROVENANCE.md THIRD_PARTY_NOTICES.md README.md docs/ARCHITECTURE.md; do
+            if [ ! -s "$doc" ]; then
+              echo "Missing or empty governance document: $doc" >&2
+              exit 1
+            fi
+          done
+
+      - name: Verify Assembly Definition (.asmdef) Architecture Isolation
+        run: |
+          if [ -f "Assets/_Prismalia/Scripts/Core/Prismalia.Core.asmdef" ]; then
+            grep -q '"noEngineReferences": true' "Assets/_Prismalia/Scripts/Core/Prismalia.Core.asmdef" || {
+              echo "Prismalia.Core.asmdef must enforce noEngineReferences: true for pure-C# domain isolation!" >&2
+              exit 1
+            }
+          fi
