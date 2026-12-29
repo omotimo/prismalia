@@ -20,6 +20,7 @@ To maintain **AAA commercial legal compliance** in a **Public GitHub Repository*
 | Asset Path | Category | Creation Method / Origin | Clean-Room & Commercial Rights Status | Recorded Date |
 | :--- | :--- | :--- | :--- | :--- |
 | `docs/media/prismalia_hero_banner.jpg` | Documentation Art | Original generation via Gemini Nano Banana (`image-generator`) using strictly clean-room optical & architectural descriptors (zero third-party titles/names) | Clean-room verified; original project concept art | 2026-12-29 |
+| `docs/media/ingame_*.png` | In-Engine Captures | Direct 1080p renders from `ConfluenceValley.unity` in Unity 6000.7.1f1 URP | 100% original in-engine output (`© 2026 omotimo`) | 2026-12-29 |
 | `Assets/_Prismalia/Shaders/*` | Shaders / HLSL | 100% original HLSL & URP Shader Graph authored in-house | Proprietary original work (`© 2026 omotimo`) | 2026-12-29 |
 | `Assets/_Prismalia/Scripts/*` | C# Source Code | 100% original C# authored in-house (`Core/` dual-licensed MIT) | Clean-room verified (`© 2026 omotimo`) | 2026-12-29 |
 | `Assets/_Prismalia/Art/Procedural/*` | 3D Meshes / Materials | 100% original procedural & Blender-authored modular geometry | Clean-room verified (`© 2026 omotimo`) | 2026-12-29 |

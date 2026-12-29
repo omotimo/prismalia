@@ -1,0 +1,18 @@
+{
+  "name": "Prismalia.Outpost",
+  "rootNamespace": "Prismalia.Outpost",
+  "references": [
+    "Prismalia.Core",
+    "Prismalia.Rendering",
+    "Prismalia.Traversal"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Prismalia.Combat",
+  "rootNamespace": "Prismalia.Combat",
+  "references": [
+    "Prismalia.Core",
+    "Prismalia.Rendering",
+    "Prismalia.Traversal",
+    "Prismalia.Outpost",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

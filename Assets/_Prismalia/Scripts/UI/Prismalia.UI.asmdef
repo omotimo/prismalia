@@ -1,0 +1,23 @@
+{
+  "name": "Prismalia.UI",
+  "rootNamespace": "Prismalia.UI",
+  "references": [
+    "Prismalia.Core",
+    "Prismalia.Rendering",
+    "Prismalia.Traversal",
+    "Prismalia.Outpost",
+    "Prismalia.Combat",
+    "Unity.InputSystem",
+    "UnityEngine.UI",
+    "Unity.TextMeshPro"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

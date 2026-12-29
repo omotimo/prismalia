@@ -22,6 +22,14 @@
 
 ---
 
+## In-Engine Captures (Unity 6000.7.1f1 URP — Confluence Valley Vertical Slice)
+
+| Confluence Valley Overlook (Wa Torii × Chuu Karst × You Cathedral) | Tier III Escalation & Colossal Viridian Prism Leviathan |
+| :---: | :---: |
+| ![Confluence Valley Vista](docs/media/ingame_confluence_vista.png) | ![Colossal Beast Escalation](docs/media/ingame_leviathan_escalation.png) |
+
+---
+
 ## Engineering Highlights / 技術的特徴（ポートフォリオ審査向け）
 
 * **Strict `.asmdef` Clean Architecture**:

@@ -1,0 +1,27 @@
+{
+  "name": "Prismalia.Tests.PlayMode",
+  "rootNamespace": "Prismalia.Tests.PlayMode",
+  "references": [
+    "Prismalia.Core",
+    "Prismalia.Rendering",
+    "Prismalia.Traversal",
+    "Prismalia.Outpost",
+    "Prismalia.Combat",
+    "Prismalia.UI",
+    "Prismalia.World",
+    "UnityEngine.TestRunner"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

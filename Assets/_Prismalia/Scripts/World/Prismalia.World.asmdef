@@ -1,0 +1,22 @@
+{
+  "name": "Prismalia.World",
+  "rootNamespace": "Prismalia.World",
+  "references": [
+    "Prismalia.Core",
+    "Prismalia.Rendering",
+    "Prismalia.Traversal",
+    "Prismalia.Outpost",
+    "Prismalia.Combat",
+    "Prismalia.UI",
+    "Unity.Cinemachine"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
