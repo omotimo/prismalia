@@ -16,3 +16,8 @@ Unity Package Manager (UPM) dependencies are not redistributed as source in this
 ## Bundled Third-Party Assets
 
 * *None currently bundled.* Any future `CC0` / `MIT` / `Apache-2.0` assets added under `Assets/ThirdParty/` MUST include their verbatim `LICENSE` file and an entry in this document prior to commit.
+
+## Bundled Fonts
+
+* `Assets/TextMesh Pro/Fonts/LiberationSans.ttf` — Liberation Sans, licensed under the **SIL Open Font License 1.1** (verbatim license: `Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt`). Imported via TextMesh Pro Essential Resources (`com.unity.ugui`).
+* `Assets/TextMesh Pro/Shaders/*`, `Assets/TextMesh Pro/Resources/*` — TextMesh Pro Essential Resources, Unity Technologies, distributed under the Unity Companion License.
