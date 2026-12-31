@@ -73,6 +73,9 @@ namespace Prismalia.UI
         private float _milestoneTimer;
         private float _flashTimer;
         private EscalationTier _lastRecordedTier = EscalationTier.Awakening;
+        private string _cachedRegionName = "Confluence Valley";
+        private int _cachedChunkCount;
+        private string _cachedMoodName = "MorningGold";
 
         public PrismaliaShellState ShellState { get; private set; } = PrismaliaShellState.Title;
 
@@ -214,6 +217,24 @@ namespace Prismalia.UI
                 }
             }
 
+            // Phase 2 Atmosphere & Persistence Hotkeys ([T] Mood, [F5] Save, [F9] Load)
+            if (kb != null)
+            {
+                if (kb.tKey.wasPressedThisFrame)
+                {
+                    SendMessage("CycleAtmosphereMood", SendMessageOptions.DontRequireReceiver);
+                    BroadcastMoodAction(isCycleMood: true, isSave: false, isLoad: false);
+                }
+                else if (kb.f5Key.wasPressedThisFrame)
+                {
+                    BroadcastMoodAction(isCycleMood: false, isSave: true, isLoad: false);
+                }
+                else if (kb.f9Key.wasPressedThisFrame)
+                {
+                    BroadcastMoodAction(isCycleMood: false, isSave: false, isLoad: true);
+                }
+            }
+
             UpdateAnimatedBarsAndMilestones(unscaledDt);
             UpdateDamagePopups(unscaledDt);
 
@@ -335,8 +356,8 @@ namespace Prismalia.UI
             if (_goalAndTierText != null)
             {
                 _goalAndTierText.text =
-                    $"GOAL: Shatter Prism Cores ({broken}) & Purify Leviathan ({slain}/1)\n" +
-                    $"TIER {(int)eco.CurrentTier}: {eco.CurrentTier.ToString().ToUpperInvariant()}  |  STATE: {stateTag}";
+                    $"REGION: {_cachedRegionName} (Chunks:{_cachedChunkCount})  |  {_cachedMoodName}\n" +
+                    $"TIER {(int)eco.CurrentTier}: {eco.CurrentTier.ToString().ToUpperInvariant()}  |  CORES: {broken}  |  {stateTag}";
             }
 
             if (_economyStatsText != null)
@@ -358,12 +379,31 @@ namespace Prismalia.UI
             if (_hotbarStatusText != null)
             {
                 _hotbarStatusText.text =
-                    $"[1] Blade ({eco.GetNextWeaponUpgradeCost().ToCompactString()})   " +
-                    $"[2] Forge x{eco.AetherForgeCount} ({eco.GetNextStructureCost(eco.AetherForgeCount, 30).ToCompactString()})   " +
-                    $"[3] Updraft Spire x{eco.UpdraftSpireCount} ({eco.GetNextStructureCost(eco.UpdraftSpireCount, 45).ToCompactString()})   " +
-                    $"[4] Altar x{eco.ResonanceAltarCount} ({eco.GetNextStructureCost(eco.ResonanceAltarCount, 80).ToCompactString()})   " +
-                    $"[5] Turret x{eco.DefenseTurretCount} ({eco.GetNextStructureCost(eco.DefenseTurretCount, 110).ToCompactString()})";
+                    $"[1] Blade ({eco.GetNextWeaponUpgradeCost().ToCompactString()})  " +
+                    $"[2] Forge x{eco.AetherForgeCount} ({eco.GetNextStructureCost(eco.AetherForgeCount, 30).ToCompactString()})  " +
+                    $"[3] Spire x{eco.UpdraftSpireCount} ({eco.GetNextStructureCost(eco.UpdraftSpireCount, 45).ToCompactString()})  " +
+                    $"[4] Altar x{eco.ResonanceAltarCount} ({eco.GetNextStructureCost(eco.ResonanceAltarCount, 80).ToCompactString()})  " +
+                    $"[5] Turret x{eco.DefenseTurretCount} ({eco.GetNextStructureCost(eco.DefenseTurretCount, 110).ToCompactString()})  " +
+                    "[T] Time  [F5] Save  [F9] Load";
             }
+        }
+
+        public void SetWorldTelemetry(string regionName, int loadedChunkCount, string moodName)
+        {
+            _cachedRegionName = regionName;
+            _cachedChunkCount = loadedChunkCount;
+            _cachedMoodName = moodName;
+        }
+
+        public event Action CycleMoodRequested;
+        public event Action QuickSaveRequested;
+        public event Action QuickLoadRequested;
+
+        private void BroadcastMoodAction(bool isCycleMood, bool isSave, bool isLoad)
+        {
+            if (isCycleMood) CycleMoodRequested?.Invoke();
+            if (isSave) QuickSaveRequested?.Invoke();
+            if (isLoad) QuickLoadRequested?.Invoke();
         }
 
         private void HandleDamageDealt(DamageFeedbackEvent ev)

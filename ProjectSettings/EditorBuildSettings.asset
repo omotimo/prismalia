@@ -8,5 +8,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Prismalia/Scenes/ConfluenceValley.unity
     guid: 97d976ab111144205a9cdd87f4f19ab6
+  - enabled: 1
+    path: Assets/_Prismalia/Scenes/Chunks/Chunk_W_WaSakuraGorge.unity
+    guid: 5a10338b8e0104c6a88735d458ef1ea5
+  - enabled: 1
+    path: Assets/_Prismalia/Scenes/Chunks/Chunk_N_ChuuCloudKarst.unity
+    guid: 37dd08f795b0249b0a85b07c8761cc26
+  - enabled: 1
+    path: Assets/_Prismalia/Scenes/Chunks/Chunk_E_YouStarlightSpire.unity
+    guid: 2bcc07314d7de431fa56c3f3fb91336b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

@@ -375,8 +375,8 @@ namespace Prismalia.Traversal
                     float s = _wingDeployProgress;
                     float bank = -moveInput.x * 16.0f;
                     float flutter = Mathf.Sin(Time.time * (IsInUpdraft ? 14.0f : 7.0f)) * 3.5f;
-                    leftGliderWing.localScale = new Vector3(1.55f * s, 0.06f, 0.62f * s);
-                    rightGliderWing.localScale = new Vector3(1.55f * s, 0.06f, 0.62f * s);
+                    leftGliderWing.localScale = new Vector3(-1.65f * s, 1.0f * s, 0.95f * s);
+                    rightGliderWing.localScale = new Vector3(1.65f * s, 1.0f * s, 0.95f * s);
                     leftGliderWing.localRotation = Quaternion.Euler(8f, -14f, 12f + flutter + bank);
                     rightGliderWing.localRotation = Quaternion.Euler(8f, 14f, -12f - flutter + bank);
                 }

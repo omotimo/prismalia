@@ -22,11 +22,11 @@
 
 ---
 
-## In-Engine Captures (Unity 6000.7.1f1 URP — Confluence Valley Vertical Slice)
+## In-Engine Captures (Unity 6000.7.1f1 URP — Phase 2 Open-World Vertical Slice)
 
-| Confluence Valley Overlook (Wa Torii × Chuu Karst × You Cathedral) | Tier III Escalation & Colossal Viridian Prism Leviathan |
-| :---: | :---: |
-| ![Confluence Valley Vista](docs/media/ingame_confluence_vista.png) | ![Colossal Beast Escalation](docs/media/ingame_leviathan_escalation.png) |
+| Morning Vista (Wind Foliage × Water Caustics × Curved Wa/You Architecture) | Sakura Sunset (Tier III Escalation × Shatter VFX × 1.13B Popups) | Twilight Starlight (Streamed Chunks × Symmetrical Prism Wings & Trails) |
+| :---: | :---: | :---: |
+| ![Confluence Valley Vista](docs/media/ingame_confluence_vista.png) | ![Colossal Beast Escalation](docs/media/ingame_leviathan_escalation.png) | ![Twilight Starlight & Streamed Chunks](docs/media/ingame_twilight_starlight_chunks.png) |
 
 ---
 
