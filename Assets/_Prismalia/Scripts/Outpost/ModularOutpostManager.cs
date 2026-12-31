@@ -35,6 +35,7 @@ namespace Prismalia.Outpost
 
         [SerializeField] private Material stylizedBaseMaterial;
         [SerializeField] private Material iridescentCrystalMaterial;
+        [SerializeField] private GameObject blenderOutpostPrefab;
 
         private readonly List<Transform> _turretMuzzles = new List<Transform>(32);
         private readonly List<Transform> _rotatingCrystalCores = new List<Transform>(64);
@@ -51,6 +52,11 @@ namespace Prismalia.Outpost
         public IReadOnlyList<Transform> TurretMuzzles => _turretMuzzles;
 
         public event Action<OutpostStructureKind, Vector3> StructureConstructed;
+
+        public void ConfigureBlenderPrefab(GameObject prefab)
+        {
+            blenderOutpostPrefab = prefab;
+        }
 
         public void Initialize(FrontierEconomySimulation economy, Material baseStylized, Material baseCrystal)
         {
@@ -221,21 +227,48 @@ namespace Prismalia.Outpost
             root.transform.SetParent(transform, worldPositionStays: true);
             root.transform.position = position;
 
-            // 4m Modular Plinth Foundation
-            CreatePart(PrimitiveType.Cube, "FoundationPlinth", root.transform, new Vector3(0f, 0.35f, 0f), new Vector3(3.4f, 0.7f, 3.4f), _youMat);
-            CreatePart(PrimitiveType.Cube, "TrimStep", root.transform, new Vector3(0f, 0.8f, 0f), new Vector3(2.6f, 0.25f, 2.6f), _brassMat);
+            Transform coreTransform = null;
 
-            // Cultural Pillar Frame (Wa Torii / Chuu Pavilion / You Gothic Spire)
-            CreatePart(PrimitiveType.Cylinder, "Pillar_NW", root.transform, new Vector3(-0.95f, 1.9f, 0.95f), new Vector3(0.26f, 1.0f, 0.26f), primaryMat);
-            CreatePart(PrimitiveType.Cylinder, "Pillar_NE", root.transform, new Vector3(0.95f, 1.9f, 0.95f), new Vector3(0.26f, 1.0f, 0.26f), primaryMat);
-            CreatePart(PrimitiveType.Cylinder, "Pillar_SW", root.transform, new Vector3(-0.95f, 1.9f, -0.95f), new Vector3(0.26f, 1.0f, 0.26f), primaryMat);
-            CreatePart(PrimitiveType.Cylinder, "Pillar_SE", root.transform, new Vector3(0.95f, 1.9f, -0.95f), new Vector3(0.26f, 1.0f, 0.26f), primaryMat);
-            CreatePart(PrimitiveType.Cube, "CrownCanopy", root.transform, new Vector3(0f, 2.95f, 0f), new Vector3(2.85f, 0.28f, 2.85f), primaryMat);
+            if (blenderOutpostPrefab != null)
+            {
+                GameObject instance = Instantiate(blenderOutpostPrefab, root.transform, worldPositionStays: false);
+                instance.name = "BlenderOutpostMesh";
+                instance.transform.localPosition = Vector3.zero;
+                instance.transform.localRotation = Quaternion.identity;
+                instance.transform.localScale = Vector3.one;
 
-            // Floating Iridescent Aether Core
-            GameObject core = CreatePart(PrimitiveType.Cube, "PrismResonatorCore", root.transform, new Vector3(0f, 3.4f, 0f), new Vector3(0.72f, 1.15f, 0.72f), _crystalMat, withCollider: false);
-            core.transform.localRotation = Quaternion.Euler(35f, 45f, 0f);
-            _rotatingCrystalCores.Add(core.transform);
+                RemapBlenderOutpostMaterials(instance, primaryMat);
+
+                var baseCol = root.AddComponent<BoxCollider>();
+                baseCol.center = new Vector3(0f, 0.55f, 0f);
+                baseCol.size = new Vector3(3.2f, 1.1f, 3.2f);
+
+                Transform foundCore = instance.transform.Find("PrismResonatorCore");
+                if (foundCore != null)
+                {
+                    coreTransform = foundCore;
+                }
+            }
+            else
+            {
+                // Primitive fallback so isolated unit tests continue to work without the FBX asset
+                CreatePart(PrimitiveType.Cube, "FoundationPlinth", root.transform, new Vector3(0f, 0.35f, 0f), new Vector3(3.4f, 0.7f, 3.4f), _youMat);
+                CreatePart(PrimitiveType.Cube, "TrimStep", root.transform, new Vector3(0f, 0.8f, 0f), new Vector3(2.6f, 0.25f, 2.6f), _brassMat);
+
+                CreatePart(PrimitiveType.Cylinder, "Pillar_NW", root.transform, new Vector3(-0.95f, 1.9f, 0.95f), new Vector3(0.26f, 1.0f, 0.26f), primaryMat);
+                CreatePart(PrimitiveType.Cylinder, "Pillar_NE", root.transform, new Vector3(0.95f, 1.9f, 0.95f), new Vector3(0.26f, 1.0f, 0.26f), primaryMat);
+                CreatePart(PrimitiveType.Cylinder, "Pillar_SW", root.transform, new Vector3(-0.95f, 1.9f, -0.95f), new Vector3(0.26f, 1.0f, 0.26f), primaryMat);
+                CreatePart(PrimitiveType.Cylinder, "Pillar_SE", root.transform, new Vector3(0.95f, 1.9f, -0.95f), new Vector3(0.26f, 1.0f, 0.26f), primaryMat);
+                CreatePart(PrimitiveType.Cube, "CrownCanopy", root.transform, new Vector3(0f, 2.95f, 0f), new Vector3(2.85f, 0.28f, 2.85f), primaryMat);
+            }
+
+            if (coreTransform == null)
+            {
+                GameObject core = CreatePart(PrimitiveType.Cube, "PrismResonatorCore", root.transform, new Vector3(0f, 3.4f, 0f), new Vector3(0.72f, 1.15f, 0.72f), _crystalMat, withCollider: false);
+                core.transform.localRotation = Quaternion.Euler(35f, 45f, 0f);
+                coreTransform = core.transform;
+            }
+            _rotatingCrystalCores.Add(coreTransform);
 
             if (kind == OutpostStructureKind.UpdraftSpire)
             {
@@ -260,6 +293,45 @@ namespace Prismalia.Outpost
                 GameObject halo = CreatePart(PrimitiveType.Cylinder, "CelestialTurretRing", root.transform,
                     new Vector3(0f, 4.35f, 0f), new Vector3(1.8f, 0.08f, 1.8f), _brassMat, withCollider: false);
                 _turretMuzzles.Add(halo.transform);
+            }
+        }
+
+        private void RemapBlenderOutpostMaterials(GameObject instance, Material primaryMat)
+        {
+            MeshRenderer[] renderers = instance.GetComponentsInChildren<MeshRenderer>(includeInactive: true);
+            for (int r = 0; r < renderers.Length; r++)
+            {
+                MeshRenderer rend = renderers[r];
+                Material[] mats = rend.sharedMaterials;
+                for (int m = 0; m < mats.Length; m++)
+                {
+                    string matName = mats[m] != null ? mats[m].name : string.Empty;
+                    if (matName.Contains("Mat_PrismCrystal") || matName.Contains("Mat_AuroraCrystal"))
+                    {
+                        mats[m] = _crystalMat;
+                    }
+                    else if (matName.Contains("Mat_CelestialBrass"))
+                    {
+                        mats[m] = _brassMat;
+                    }
+                    else if (matName.Contains("Mat_YouAlabaster"))
+                    {
+                        mats[m] = _youMat;
+                    }
+                    else if (matName.Contains("Mat_ChuuGlazedTile") || matName.Contains("Mat_ChuuJadeStone") || matName.Contains("Mat_WaVermilion"))
+                    {
+                        mats[m] = primaryMat;
+                    }
+                    else if (matName.Contains("Mat_WaDarkTimber") || matName.Contains("Mat_TwilightSlate"))
+                    {
+                        mats[m] = _chuuMat;
+                    }
+                    else
+                    {
+                        mats[m] = _youMat;
+                    }
+                }
+                rend.sharedMaterials = mats;
             }
         }
 

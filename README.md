@@ -22,7 +22,11 @@
 
 ---
 
-## In-Engine Captures (Unity 6000.7.1f1 URP — Phase 2 Open-World Vertical Slice)
+## In-Engine Captures (Unity 6000.7.1f1 URP × Blender 5.2 LTS Hero Assets)
+
+| Blender Tri-Realm Vista (Cathedral × Karst Arch Bridge × Torii Frame) | Blender Modular Outpost Tower (Runtime Build × Custom URP Shaders) |
+| :---: | :---: |
+| ![Blender Sanctuary Vista](docs/media/p3_01_blender_sanctuary_vista.png) | ![Blender Outpost and Cathedral](docs/media/p3_02_blender_outpost_and_cathedral.png) |
 
 | Morning Vista (Wind Foliage × Water Caustics × Curved Wa/You Architecture) | Sakura Sunset (Tier III Escalation × Shatter VFX × 1.13B Popups) | Twilight Starlight (Streamed Chunks × Symmetrical Prism Wings & Trails) |
 | :---: | :---: | :---: |
