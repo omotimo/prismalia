@@ -50,9 +50,13 @@ namespace Prismalia.Traversal
 
         private CharacterController _controller;
         private Vector3 _velocity;
+        private Vector3 _lastSafeGroundPosition = new Vector3(-39.0f, 11.0f, -29.0f);
         private float _wingDeployProgress;
         private float _landingSquashTimer;
         private float _idlePhase;
+
+        private const float MaxTerminalFallSpeed = -45.0f;
+        private const float VoidRescueY = -8.0f;
 
         // Programmatic override hooks for automated PlayMode verification & bot testing
         private Vector2 _simulatedMoveInput;
@@ -123,8 +127,48 @@ namespace Prismalia.Traversal
                 State = LocomotionState.Gliding;
             }
 
+            if (groundedNow && transform.position.y > -2.0f)
+            {
+                _lastSafeGroundPosition = transform.position;
+            }
+
             UpdateStateMachine(dt, groundedNow, moveInput, sprinting, jumpPressed, diveHeld, plungePressed, updraftAccel, updraftMaxSpeed);
-            _controller.Move(_velocity * dt);
+
+            Vector3 step = _velocity * dt;
+            bool clampedPlungeLanding = false;
+
+            // Prevent high-speed plunge attacks from tunneling through floor colliders
+            if (State == LocomotionState.PlungeAttacking && step.y < -0.5f)
+            {
+                Vector3 castOrigin = transform.position + Vector3.up * 0.5f;
+                float castDist = (-step.y) + 0.65f;
+                if (Physics.SphereCast(castOrigin, _controller.radius * 0.85f, Vector3.down, out RaycastHit hit, castDist, ~0, QueryTriggerInteraction.Ignore))
+                {
+                    if (hit.transform != transform && !hit.transform.IsChildOf(transform))
+                    {
+                        float maxDrop = Mathf.Max(0.0f, hit.distance - 0.5f);
+                        step.y = -maxDrop;
+                        clampedPlungeLanding = true;
+                    }
+                }
+            }
+
+            CollisionFlags moveFlags = _controller.Move(step);
+
+            if ((clampedPlungeLanding || (moveFlags & CollisionFlags.Below) != 0) && State == LocomotionState.PlungeAttacking)
+            {
+                PlungeImpactOccurred?.Invoke(transform.position);
+                _landingSquashTimer = 0.14f;
+                _velocity.y = -2.5f;
+                State = LocomotionState.Grounded;
+            }
+
+            // Automatic void-fall rescue so the player can never get stuck below the world
+            if (transform.position.y < VoidRescueY)
+            {
+                TeleportTo(_lastSafeGroundPosition + Vector3.up * 2.5f);
+                State = LocomotionState.Gliding;
+            }
 
             UpdateVisualLifeAndWings(dt, moveInput);
         }
@@ -288,7 +332,14 @@ namespace Prismalia.Traversal
 
             if (State == LocomotionState.PlungeAttacking)
             {
-                _velocity.y = Mathf.Min(_velocity.y + gravity * dt, plungeSpeed);
+                // Allow canceling a plunge straight back into gliding with Space
+                if (jumpPressed)
+                {
+                    State = LocomotionState.Gliding;
+                    _velocity.y = glideSinkSpeed;
+                    return;
+                }
+                _velocity.y = Mathf.Max(_velocity.y + gravity * dt, MaxTerminalFallSpeed);
                 return;
             }
 
@@ -343,7 +394,7 @@ namespace Prismalia.Traversal
             Vector3 airHoriz = worldDir * groundMoveSpeed;
             _velocity.x = Mathf.Lerp(_velocity.x, airHoriz.x, 4.0f * dt);
             _velocity.z = Mathf.Lerp(_velocity.z, airHoriz.z, 4.0f * dt);
-            _velocity.y += gravity * dt;
+            _velocity.y = Mathf.Max(_velocity.y + gravity * dt, MaxTerminalFallSpeed);
             if (worldDir.sqrMagnitude > 0.01f)
             {
                 RotateToward(worldDir, 8.0f, dt);
