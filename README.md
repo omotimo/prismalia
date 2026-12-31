@@ -22,7 +22,11 @@
 
 ---
 
-## In-Engine Captures (Unity 6000.7.1f1 URP × Blender 5.2 LTS Hero Assets)
+## In-Engine Captures (Unity 6000.7.1f1 URP × Blender 5.2 LTS × Frosted-Glass UX)
+
+| Cinematic Unobstructed Title Screen | Gameplay HUD (Compass × 5 Action Cards × Controls) | Interactive Pause Menu (Sensitivity Slider) |
+| :---: | :---: | :---: |
+| ![Cinematic Title UI](docs/media/p4_01_cinematic_title_ui.png) | ![Gameplay HUD & Action Cards](docs/media/p4_02_gameplay_hud_cards_compass.png) | ![Pause Menu UX](docs/media/p4_03_pause_menu_ux.png) |
 
 | Blender Tri-Realm Vista (Cathedral × Karst Arch Bridge × Torii Frame) | Blender Modular Outpost Tower (Runtime Build × Custom URP Shaders) |
 | :---: | :---: |

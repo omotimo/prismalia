@@ -22,6 +22,7 @@ namespace Prismalia.World
     {
         [SerializeField] private Camera mainCamera;
         [SerializeField] private AerialTravelerController traveler;
+        [SerializeField] private ThirdPersonOrbitCamera orbitCamera;
         [SerializeField] private ModularOutpostManager outpostManager;
         [SerializeField] private PrismCombatDirector combatDirector;
         [SerializeField] private ColossalPrismBeast colossalBeast;
@@ -144,6 +145,12 @@ namespace Prismalia.World
 
             if (shellAndHud != null)
             {
+                if (orbitCamera == null && mainCamera != null)
+                {
+                    orbitCamera = mainCamera.GetComponent<ThirdPersonOrbitCamera>();
+                }
+                shellAndHud.BindOrbitCamera(orbitCamera);
+
                 shellAndHud.CycleMoodRequested -= HandleCycleMoodRequested;
                 shellAndHud.QuickSaveRequested -= HandleQuickSaveRequested;
                 shellAndHud.QuickLoadRequested -= HandleQuickLoadRequested;
@@ -200,6 +207,12 @@ namespace Prismalia.World
             if (traveler != null) traveler.PlungeImpactOccurred -= HandlePlungeImpact;
             if (shellAndHud != null)
             {
+                if (orbitCamera == null && mainCamera != null)
+                {
+                    orbitCamera = mainCamera.GetComponent<ThirdPersonOrbitCamera>();
+                }
+                shellAndHud.BindOrbitCamera(orbitCamera);
+
                 shellAndHud.CycleMoodRequested -= HandleCycleMoodRequested;
                 shellAndHud.QuickSaveRequested -= HandleQuickSaveRequested;
                 shellAndHud.QuickLoadRequested -= HandleQuickLoadRequested;
@@ -216,6 +229,7 @@ namespace Prismalia.World
         private void HandleWeakPointBroken(WeakPointPrismCore core, Vector3 worldPos)
         {
             _combatDecayTimer = 8.0f;
+            if (orbitCamera != null) orbitCamera.AddTrauma(0.55f);
             if (vfxDirector != null) vfxDirector.PlayShatterBurst(worldPos);
             if (audioDirector != null) audioDirector.PlayShatterChime();
             if (persistenceService != null && outpostManager != null) persistenceService.SaveEconomy(outpostManager.Economy);
@@ -223,6 +237,7 @@ namespace Prismalia.World
 
         private void HandleBeastDefeated(ColossalPrismBeast beast, int defeatedRank)
         {
+            if (orbitCamera != null) orbitCamera.AddTrauma(0.75f);
             if (vfxDirector != null) vfxDirector.PlayShatterBurst(beast.transform.position + Vector3.up * 4.5f);
             if (audioDirector != null) audioDirector.PlayMilestoneSting();
             if (persistenceService != null && outpostManager != null) persistenceService.SaveEconomy(outpostManager.Economy);
@@ -237,6 +252,7 @@ namespace Prismalia.World
 
         private void HandlePlungeImpact(Vector3 impactPos)
         {
+            if (orbitCamera != null) orbitCamera.AddTrauma(0.42f);
             if (vfxDirector != null) vfxDirector.PlayShatterBurst(impactPos + Vector3.up * 0.8f);
             if (audioDirector != null) audioDirector.PlayPlungeShockwave();
         }
